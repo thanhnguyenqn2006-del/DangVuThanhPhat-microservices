@@ -10,3 +10,4 @@ public record CategoryRequest(
 
     String description
 ) {}
+

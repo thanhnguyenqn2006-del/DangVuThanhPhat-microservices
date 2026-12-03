@@ -1,5 +1,8 @@
 package com.example.orderservice.service;
 
+import com.example.orderservice.client.ProductClient;
+import com.example.orderservice.dto.ProductResponse;
+import com.example.orderservice.dto.ToppingResponse;
 import com.example.orderservice.entity.Order;
 import com.example.orderservice.entity.OrderItem;
 import com.example.orderservice.repository.OrderRepository;
@@ -16,9 +19,19 @@ import java.util.UUID;
 public class OrderService {
 
     private final OrderRepository orderRepository;
+    private final ProductClient productClient;
 
-    public OrderService(OrderRepository orderRepository) {
+    public OrderService(OrderRepository orderRepository, ProductClient productClient) {
         this.orderRepository = orderRepository;
+        this.productClient = productClient;
+    }
+
+    public ProductResponse getProduct(Long productId) {
+        return productClient.getById(productId);
+    }
+
+    public ToppingResponse getTopping(Long toppingId) {
+        return productClient.getToppingById(toppingId);
     }
 
     public List<Order> getAll() {

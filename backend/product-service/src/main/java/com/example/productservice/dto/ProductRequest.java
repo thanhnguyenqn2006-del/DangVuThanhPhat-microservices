@@ -23,3 +23,4 @@ public record ProductRequest(
 
     Long categoryId
 ) {}
+

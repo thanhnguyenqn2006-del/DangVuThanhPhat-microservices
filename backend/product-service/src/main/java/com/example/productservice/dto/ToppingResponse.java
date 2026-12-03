@@ -8,3 +8,4 @@ public record ToppingResponse(
     BigDecimal price,
     String status
 ) {}
+
