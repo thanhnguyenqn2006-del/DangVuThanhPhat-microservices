@@ -41,3 +41,4 @@ public class LocalDbPipeProxy {
 "@
 
 [LocalDbPipeProxy]::Start($pipeName, 1433)
+

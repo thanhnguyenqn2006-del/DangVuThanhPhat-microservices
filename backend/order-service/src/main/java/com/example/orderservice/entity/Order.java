@@ -39,7 +39,7 @@ public class Order {
     @Column(name = "payment_status", length = 30)
     private String paymentStatus = "UNPAID"; // UNPAID, PAID, REFUNDED
 
-    @Column(columnDefinition = "TEXT")
+    @Column(length = 1000)
     private String note;
 
     @Column(name = "created_at")
