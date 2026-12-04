@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { categoryService } from "../../services/categoryService";
+import { inventoryService } from "../../services/inventoryService";
 import { orderService } from "../../services/orderService";
 import { productService } from "../../services/productService";
 import { toppingService } from "../../services/toppingService";
@@ -11,26 +13,42 @@ export default function DashboardPage() {
     products: 0,
     toppings: 0,
     orders: 0,
+    revenue: 0,
+    ingredients: 0,
+    lowStock: 0,
   });
   const [recentOrders, setRecentOrders] = useState([]);
+  const [lowStockItems, setLowStockItems] = useState([]);
   const [error, setError] = useState("");
 
   useEffect(() => {
     async function loadDashboard() {
       try {
-        const [categories, products, toppings, orders] = await Promise.all([
-          categoryService.getAll(),
-          productService.getAll(),
-          toppingService.getAll(),
-          orderService.getAll(),
-        ]);
+        const [categories, products, toppings, orders, ingredients, lowStock] =
+          await Promise.all([
+            categoryService.getAll(),
+            productService.getAll(),
+            toppingService.getAll(),
+            orderService.getAll(),
+            inventoryService.getAllIngredients().catch(() => []),
+            inventoryService.getLowStock().catch(() => []),
+          ]);
+
+        const revenue = orders
+          .filter((o) => o.status !== "CANCELLED")
+          .reduce((sum, o) => sum + Number(o.totalAmount || 0), 0);
+
         setStats({
           categories: categories.length,
           products: products.length,
           toppings: toppings.length,
           orders: orders.length,
+          revenue,
+          ingredients: ingredients.length,
+          lowStock: lowStock.length,
         });
-        setRecentOrders([...orders].reverse().slice(0, 8));
+        setRecentOrders([...orders].sort((a, b) => b.id - a.id).slice(0, 6));
+        setLowStockItems(lowStock);
       } catch (err) {
         setError(
           err.response?.data?.message ||
@@ -63,17 +81,30 @@ export default function DashboardPage() {
           <strong>{stats.toppings}</strong>
         </div>
         <div className="stat-card">
-          <span>Tổng đơn hàng</span>
+          <span>Đơn hàng</span>
           <strong>{stats.orders}</strong>
+        </div>
+        <div className="stat-card">
+          <span>Doanh thu tạm tính</span>
+          <strong>{formatCurrency(stats.revenue)}</strong>
+        </div>
+        <div className="stat-card">
+          <span>Nguyên liệu cảnh báo</span>
+          <strong style={{ color: stats.lowStock > 0 ? "#c0392b" : "#2f6f4e" }}>
+            {stats.lowStock} / {stats.ingredients}
+          </strong>
         </div>
       </div>
 
-      <div className="stat-card">
-        <h3 style={{ marginTop: 0 }}>Đơn hàng gần đây</h3>
+      <div className="panel-card">
+        <div className="section-header" style={{ marginBottom: "12px" }}>
+          <h3>Đơn hàng gần đây</h3>
+          <Link to="/admin/orders" className="btn btn-outline">
+            Quản lý tất cả đơn →
+          </Link>
+        </div>
         {recentOrders.length === 0 ? (
-          <p style={{ color: "#6e5a4f", marginBottom: 0 }}>
-            Chưa có đơn hàng nào được tạo. Các chức năng CRUD chi tiết cho Admin sẽ được hoàn thiện ở Câu E.
-          </p>
+          <p style={{ color: "#6e5a4f", marginBottom: 0 }}>Chưa có đơn hàng nào.</p>
         ) : (
           <table className="order-table" style={{ marginBottom: 0 }}>
             <thead>
@@ -92,7 +123,9 @@ export default function DashboardPage() {
                     <strong>{order.orderCode}</strong>
                   </td>
                   <td>{order.customerName}</td>
-                  <td>{order.paymentMethod}</td>
+                  <td>
+                    {order.paymentMethod} ({order.paymentStatus})
+                  </td>
                   <td>{order.status}</td>
                   <td>
                     <strong>{formatCurrency(order.totalAmount)}</strong>
@@ -103,7 +136,45 @@ export default function DashboardPage() {
           </table>
         )}
       </div>
+
+      {lowStockItems.length > 0 && (
+        <div className="panel-card">
+          <div className="section-header" style={{ marginBottom: "12px" }}>
+            <h3>⚠️ Cảnh báo nguyên liệu sắp hết</h3>
+            <Link to="/admin/inventory" className="btn btn-outline">
+              Nhập kho ngay →
+            </Link>
+          </div>
+          <table className="order-table" style={{ marginBottom: 0 }}>
+            <thead>
+              <tr>
+                <th>Mã</th>
+                <th>Tên nguyên liệu</th>
+                <th>Còn lại</th>
+                <th>Ngưỡng tối thiểu</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>
+              {lowStockItems.map((ing) => (
+                <tr key={ing.id}>
+                  <td>{ing.code}</td>
+                  <td>{ing.name}</td>
+                  <td>
+                    {ing.quantityInStock} {ing.unit}
+                  </td>
+                  <td>
+                    {ing.minQuantity} {ing.unit}
+                  </td>
+                  <td>
+                    <span className="status-badge warn">{ing.status}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   );
 }
-

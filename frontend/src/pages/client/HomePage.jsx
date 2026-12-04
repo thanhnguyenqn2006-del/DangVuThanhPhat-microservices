@@ -106,11 +106,11 @@ export default function HomePage() {
                   {formatCurrency(product.price)}
                 </div>
                 <Link
-                  to="/products"
+                  to={`/products/${product.id}`}
                   className="btn btn-outline"
                   style={{ marginTop: "auto" }}
                 >
-                  Tùy biến &amp; Đặt món
+                  Chi tiết &amp; Đặt món
                 </Link>
               </div>
             </article>

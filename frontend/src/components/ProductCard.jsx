@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import {
   ICE_OPTIONS,
   SIZE_OPTIONS,
@@ -76,7 +77,9 @@ export default function ProductCard({ product, toppings, onAddToCart }) {
       </div>
 
       <div className="product-body">
-        <h3 className="product-title">{product.name}</h3>
+        <h3 className="product-title">
+          <Link to={`/products/${product.id}`}>{product.name}</Link>
+        </h3>
         <p className="product-desc">
           {product.description || "Thức uống pha chế tươi ngon mỗi ngày."}
         </p>

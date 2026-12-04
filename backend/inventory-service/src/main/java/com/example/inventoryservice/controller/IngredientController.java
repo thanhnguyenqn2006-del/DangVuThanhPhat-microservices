@@ -1,7 +1,9 @@
 package com.example.inventoryservice.controller;
 
-import com.example.inventoryservice.entity.Ingredient;
+import com.example.inventoryservice.dto.IngredientRequest;
+import com.example.inventoryservice.dto.IngredientResponse;
 import com.example.inventoryservice.service.IngredientService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,48 +21,38 @@ public class IngredientController {
     }
 
     @GetMapping
-    public List<Ingredient> getAll() {
+    public List<IngredientResponse> getAll() {
         return service.getAll();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Ingredient> getById(@PathVariable Long id) {
-        return service.getById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public IngredientResponse getById(@PathVariable Long id) {
+        return service.getById(id);
     }
 
     @GetMapping("/code/{code}")
-    public ResponseEntity<Ingredient> getByCode(@PathVariable String code) {
-        return service.getByCode(code)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public IngredientResponse getByCode(@PathVariable String code) {
+        return service.getByCode(code);
     }
 
     @GetMapping("/low-stock")
-    public List<Ingredient> getLowStock() {
+    public List<IngredientResponse> getLowStock() {
         return service.getLowStock();
     }
 
     @PostMapping
-    public ResponseEntity<Ingredient> create(@RequestBody Ingredient ingredient) {
-        Ingredient created = service.create(ingredient);
-        return ResponseEntity.status(HttpStatus.CREATED).body(created);
+    public ResponseEntity<IngredientResponse> create(@Valid @RequestBody IngredientRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(request));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Ingredient> update(@PathVariable Long id, @RequestBody Ingredient details) {
-        return service.update(id, details)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public ResponseEntity<IngredientResponse> update(@PathVariable Long id, @Valid @RequestBody IngredientRequest request) {
+        return ResponseEntity.ok(service.update(id, request));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
-        if (service.delete(id)) {
-            return ResponseEntity.noContent().build();
-        }
-        return ResponseEntity.notFound().build();
+        service.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }
-

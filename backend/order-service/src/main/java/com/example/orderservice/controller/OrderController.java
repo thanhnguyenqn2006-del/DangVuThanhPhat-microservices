@@ -56,7 +56,7 @@ public class OrderController {
     }
 
     @PutMapping("/{id}")
-    public OrderResponse update(@PathVariable Long id, @RequestBody OrderRequest request) {
+    public OrderResponse update(@PathVariable Long id, @Valid @RequestBody OrderRequest request) {
         return service.update(id, request);
     }
 

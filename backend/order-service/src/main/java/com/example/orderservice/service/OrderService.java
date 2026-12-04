@@ -199,10 +199,18 @@ public class OrderService {
         Order existing = orderRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy đơn hàng có ID: " + id));
         if (hasText(status)) {
-            existing.setStatus(status.trim().toUpperCase());
+            String normalizedStatus = status.trim().toUpperCase();
+            if (!List.of("PENDING", "PREPARING", "COMPLETED", "CANCELLED").contains(normalizedStatus)) {
+                throw new IllegalArgumentException("Trạng thái đơn hàng không hợp lệ: " + normalizedStatus);
+            }
+            existing.setStatus(normalizedStatus);
         }
         if (hasText(paymentStatus)) {
-            existing.setPaymentStatus(paymentStatus.trim().toUpperCase());
+            String normalizedPayment = paymentStatus.trim().toUpperCase();
+            if (!List.of("UNPAID", "PAID").contains(normalizedPayment)) {
+                throw new IllegalArgumentException("Trạng thái thanh toán không hợp lệ: " + normalizedPayment);
+            }
+            existing.setPaymentStatus(normalizedPayment);
         }
         return toResponse(orderRepository.save(existing));
     }

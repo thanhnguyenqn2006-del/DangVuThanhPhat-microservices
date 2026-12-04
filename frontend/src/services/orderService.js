@@ -17,5 +17,11 @@ export const orderService = {
     const response = await orderApi.post("/orders", data);
     return response.data;
   },
+  updateStatus: async (id, payload) => {
+    const response = await orderApi.patch(`/orders/${id}/status`, payload);
+    return response.data;
+  },
+  remove: async (id) => {
+    await orderApi.delete(`/orders/${id}`);
+  },
 };
-

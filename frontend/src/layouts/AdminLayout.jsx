@@ -15,6 +15,49 @@ export default function AdminLayout() {
           >
             📊 Tổng quan (Dashboard)
           </NavLink>
+          <NavLink
+            to="/admin/categories"
+            className={({ isActive }) =>
+              `admin-nav-link ${isActive ? "active" : ""}`
+            }
+          >
+            📂 Quản lý Danh mục
+          </NavLink>
+          <NavLink
+            to="/admin/products"
+            className={({ isActive }) =>
+              `admin-nav-link ${isActive ? "active" : ""}`
+            }
+          >
+            🧋 Quản lý Món trà sữa
+          </NavLink>
+          <NavLink
+            to="/admin/toppings"
+            className={({ isActive }) =>
+              `admin-nav-link ${isActive ? "active" : ""}`
+            }
+          >
+            🫧 Quản lý Topping
+          </NavLink>
+          <NavLink
+            to="/admin/orders"
+            className={({ isActive }) =>
+              `admin-nav-link ${isActive ? "active" : ""}`
+            }
+          >
+            🧾 Quản lý Đơn hàng
+          </NavLink>
+          <NavLink
+            to="/admin/inventory"
+            className={({ isActive }) =>
+              `admin-nav-link ${isActive ? "active" : ""}`
+            }
+          >
+            📦 Quản lý Kho nguyên liệu
+          </NavLink>
+
+          <hr style={{ borderColor: "rgba(255,255,255,0.14)", width: "100%", margin: "8px 0" }} />
+
           <Link to="/products" className="admin-nav-link">
             🛍️ Trang đặt món (Client)
           </Link>
@@ -29,4 +72,3 @@ export default function AdminLayout() {
     </div>
   );
 }
-

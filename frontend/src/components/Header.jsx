@@ -27,6 +27,12 @@ export default function Header() {
             Thực đơn & Đặt món
           </NavLink>
           <NavLink
+            to="/orders"
+            className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
+          >
+            Theo dõi đơn hàng
+          </NavLink>
+          <NavLink
             to="/admin"
             className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
           >
@@ -41,4 +47,3 @@ export default function Header() {
     </header>
   );
 }
-
