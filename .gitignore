@@ -34,3 +34,8 @@ build/
 ### Environment & Logs ###
 .env
 *.log
+
+### Frontend (Node / Vite) ###
+node_modules/
+dist/
+.vite/
