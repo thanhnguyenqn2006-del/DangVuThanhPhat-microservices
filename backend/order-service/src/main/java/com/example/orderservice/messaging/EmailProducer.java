@@ -1,6 +1,7 @@
 package com.example.orderservice.messaging;
 
 import com.example.orderservice.config.RabbitMQConfig;
+import com.example.orderservice.dto.OrderEmailMessage;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Component;
 
@@ -13,9 +14,8 @@ public class EmailProducer {
         this.rabbitTemplate = rabbitTemplate;
     }
 
-    public void sendMessage(String message) {
-        rabbitTemplate.convertAndSend(RabbitMQConfig.QUEUE_NAME, message);
-        System.out.println("Producer - Đã gửi Message: " + message);
+    public void sendMessage(OrderEmailMessage emailMessage) {
+        rabbitTemplate.convertAndSend(RabbitMQConfig.QUEUE_NAME, emailMessage);
+        System.out.println("Producer - Đã gửi Message JSON: " + emailMessage);
     }
 }
-
