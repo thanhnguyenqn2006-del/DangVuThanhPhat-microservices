@@ -47,3 +47,19 @@ mvn spring-boot:run
 cd backend/inventory-service
 mvn spring-boot:run
 ```
+
+---
+
+## Lab 04 - Tích hợp bất đồng bộ với RabbitMQ
+
+- Đã áp dụng `@Async` cho luồng xử lý email demo.
+- Đã cấu hình RabbitMQ Queue, Exchange, Binding và Routing Key.
+- Đã gửi/nhận message dạng DTO Record bằng JSON.
+- Đã tích hợp `Order Service` gửi thông báo khi tạo đơn hàng.
+- Đã tích hợp `Inventory Service` nhận thông báo đơn hàng qua RabbitMQ.
+- Đã hoàn thiện giao diện Admin–Client và các API REST cho quản lý sản phẩm, đơn hàng, kho nguyên liệu.
+
+## Lab 05 – Câu A
+
+Tài liệu rà soát kiến trúc, database và giao tiếp giữa các microservices:
+[Lab 05 – Câu A](docs/lab05-cau-a.md)

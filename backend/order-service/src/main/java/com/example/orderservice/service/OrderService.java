@@ -3,6 +3,7 @@ package com.example.orderservice.service;
 import com.example.orderservice.client.ProductClient;
 import com.example.orderservice.dto.OrderItemRequest;
 import com.example.orderservice.dto.OrderItemResponse;
+import com.example.orderservice.dto.OrderPlacedMessage;
 import com.example.orderservice.dto.OrderRequest;
 import com.example.orderservice.dto.OrderResponse;
 import com.example.orderservice.dto.ProductResponse;
@@ -10,6 +11,7 @@ import com.example.orderservice.dto.ToppingResponse;
 import com.example.orderservice.entity.Order;
 import com.example.orderservice.entity.OrderItem;
 import com.example.orderservice.exception.ResourceNotFoundException;
+import com.example.orderservice.messaging.OrderPlacedProducer;
 import com.example.orderservice.repository.OrderRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,10 +29,12 @@ public class OrderService {
 
     private final OrderRepository orderRepository;
     private final ProductClient productClient;
+    private final OrderPlacedProducer orderPlacedProducer;
 
-    public OrderService(OrderRepository orderRepository, ProductClient productClient) {
+    public OrderService(OrderRepository orderRepository, ProductClient productClient, OrderPlacedProducer orderPlacedProducer) {
         this.orderRepository = orderRepository;
         this.productClient = productClient;
+        this.orderPlacedProducer = orderPlacedProducer;
     }
 
     public ProductResponse getProduct(Long productId) {
@@ -176,6 +180,15 @@ public class OrderService {
         // 6. Cập nhật tổng tiền và lưu xuống SQL Server
         order.setTotalAmount(totalAmount);
         Order saved = orderRepository.save(order);
+        orderPlacedProducer.sendOrderPlaced(new OrderPlacedMessage(
+                saved.getId(),
+                saved.getOrderCode(),
+                saved.getCustomerName(),
+                saved.getTotalAmount(),
+                saved.getStatus(),
+                saved.getItems() == null ? 0 : saved.getItems().size(),
+                saved.getCreatedAt()
+        ));
         return toResponse(saved);
     }
 
