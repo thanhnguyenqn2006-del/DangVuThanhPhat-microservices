@@ -22,6 +22,26 @@ Cập nhật: 18/12/2026
 | 4.3 | Giao diện đăng nhập/phân quyền | ✅ Hoàn thành | `/login`, `/register`, `/forbidden` |
 | 5 | Checklist chức năng hoàn thành/chưa hoàn thành | ✅ Hoàn thành | Tệp checklist này và `lab05-cau-f-checklist.csv` |
 
+## Kết luận rà soát hiện tại
+
+**Đối chiếu yêu cầu giai đoạn 1: ĐỦ về mã nguồn và cấu trúc dự án.**
+
+- Đã có CRUD trong ít nhất 2 Microservice: Product và Inventory; thêm Order và Cart.
+- Đã có nghiệp vụ gọi API giữa các service bằng `RestClient`.
+- Đã có RabbitMQ Producer/Consumer.
+- Đã có giao diện React cho Client và Admin.
+- Đã có checklist hoàn thành/chưa hoàn thành.
+
+## Phần còn chưa xác nhận bằng chạy thực tế
+
+| STT | Nội dung | Trạng thái thực tế | Cần làm |
+|---:|---|---|---|
+| 1 | RabbitMQ Producer/Consumer | ⚠️ Chưa xác nhận chạy | Cài hoặc chạy RabbitMQ; kiểm tra cổng 5672 và Management 15672 |
+| 2 | Order Service với SQL Server | ⚠️ Chưa xác nhận chạy | Cấu hình kết nối SQL Server/LocalDB hoặc database thay thế |
+| 3 | End-to-end frontend | ⚠️ Chưa xác nhận chạy hiện tại | Cài lại `npm install`, chạy frontend và đủ backend |
+| 4 | Xác nhận CRUD bằng Postman/browser | ⚠️ Chưa ghi kết quả thực tế | Chạy từng API và ghi `Đạt/Không đạt/Góp ý` |
+| 5 | Kiểm tra chéo | ⚠️ Chưa thực hiện | Hoàn thành Excel theo Câu G với nhóm khác |
+
 ## Danh mục chưa hoàn thành hoặc cần môi trường ngoài
 
 | STT | Nội dung | Trạng thái | Ghi chú |
@@ -29,9 +49,3 @@ Cập nhật: 18/12/2026
 | 1 | Chạy thử RabbitMQ | ⚠️ Cần cấu hình môi trường | Máy hiện chưa phát hiện RabbitMQ native/Docker; source code và cấu hình đã hoàn thành |
 | 2 | Chạy thử SQL Server/LocalDB | ⚠️ Cần cấu hình môi trường | Proxy đang mở cổng 1433 nhưng cần xác thực database phù hợp |
 | 3 | Kiểm thử end-to-end đầy đủ | ⚠️ Chưa hoàn tất toàn bộ | Frontend build thành công; cần chạy đủ database và RabbitMQ |
-
-## Lưu ý về AI sinh mã nguồn
-
-- Sinh viên cần đọc kỹ các file đã tạo: Controller, Service, Repository, DTO, RabbitMQ Config và React Service.
-- Không copy mà không hiểu luồng gọi API, message và vòng đời dữ liệu.
-- Trước khi nộp, kiểm tra lại từng chức năng bằng Postman/browser và ghi kết quả trong checklist.
