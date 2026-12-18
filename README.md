@@ -63,3 +63,8 @@ mvn spring-boot:run
 
 Tài liệu rà soát kiến trúc, database và giao tiếp giữa các microservices:
 [Lab 05 – Câu A](docs/lab05-cau-a.md)
+
+## Lab 05 – Câu B
+
+Tài liệu REST, RabbitMQ, thông báo scheduled và xử lý lỗi liên service:
+[Lab 05 – Câu B](docs/lab05-cau-b.md)
