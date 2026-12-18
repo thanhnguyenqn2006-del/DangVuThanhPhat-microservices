@@ -78,3 +78,13 @@ Tài liệu phối hợp RestClient, RabbitMQ và scheduled notifications:
 
 Giao diện React, Mock/Real JWT Authentication, role guard và Axios interceptor:
 [Lab 05 – Câu D](docs/lab05-cau-d.md)
+
+## Lab 05 – Câu E
+
+Quy trình nghiệp vụ đặt hàng, trạng thái đơn, thanh toán và kho:
+[Lab 05 – Câu E](docs/lab05-cau-e.md)
+
+## Lab 05 – Câu F
+
+Checklist kiểm thử technical và business:
+[Lab 05 – Câu F](docs/lab05-cau-f.md)

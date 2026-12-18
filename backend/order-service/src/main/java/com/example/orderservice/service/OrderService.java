@@ -115,7 +115,12 @@ public class OrderService {
         order.setCustomerName(hasText(request.customerName()) ? request.customerName().trim() : "Khách lẻ tại quầy");
         order.setCustomerPhone(hasText(request.customerPhone()) ? request.customerPhone().trim() : "N/A");
         order.setShippingAddress(hasText(request.shippingAddress()) ? request.shippingAddress().trim() : "Nhận tại quán");
-        order.setPaymentMethod(hasText(request.paymentMethod()) ? request.paymentMethod().trim().toUpperCase() : "CASH");
+        String paymentMethod = hasText(request.paymentMethod()) ? request.paymentMethod().trim().toUpperCase() : "CASH";
+        if (!List.of("CASH", "MOMO", "VNPAY").contains(paymentMethod)) {
+            throw new IllegalArgumentException("Phương thức thanh toán không hợp lệ: " + paymentMethod
+                    + " (CASH, MOMO, VNPAY)");
+        }
+        order.setPaymentMethod(paymentMethod);
         order.setPaymentStatus("UNPAID");
         order.setStatus("PENDING");
         order.setNote(request.note());
@@ -207,20 +212,40 @@ public class OrderService {
         return value != null && !value.trim().isEmpty();
     }
 
+    private void validateStatusTransition(String currentStatus, String nextStatus) {
+        if (currentStatus.equals(nextStatus)) {
+            return;
+        }
+
+        boolean allowed = switch (currentStatus) {
+            case "PENDING" -> List.of("PREPARING", "CANCELLED").contains(nextStatus);
+            case "PREPARING" -> List.of("SHIPPING", "CANCELLED").contains(nextStatus);
+            case "SHIPPING" -> List.of("COMPLETED", "CANCELLED").contains(nextStatus);
+            case "COMPLETED", "CANCELLED" -> false;
+            default -> false;
+        };
+
+        if (!allowed) {
+            throw new IllegalArgumentException("Chuyển trạng thái đơn hàng không hợp lệ: "
+                    + currentStatus + " -> " + nextStatus);
+        }
+    }
+
     @Transactional
     public OrderResponse updateStatus(Long id, String status, String paymentStatus) {
         Order existing = orderRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy đơn hàng có ID: " + id));
         if (hasText(status)) {
             String normalizedStatus = status.trim().toUpperCase();
-            if (!List.of("PENDING", "PREPARING", "COMPLETED", "CANCELLED").contains(normalizedStatus)) {
+            if (!List.of("PENDING", "PREPARING", "SHIPPING", "COMPLETED", "CANCELLED").contains(normalizedStatus)) {
                 throw new IllegalArgumentException("Trạng thái đơn hàng không hợp lệ: " + normalizedStatus);
             }
+            validateStatusTransition(existing.getStatus(), normalizedStatus);
             existing.setStatus(normalizedStatus);
         }
         if (hasText(paymentStatus)) {
             String normalizedPayment = paymentStatus.trim().toUpperCase();
-            if (!List.of("UNPAID", "PAID").contains(normalizedPayment)) {
+            if (!List.of("UNPAID", "PAID", "REFUNDED").contains(normalizedPayment)) {
                 throw new IllegalArgumentException("Trạng thái thanh toán không hợp lệ: " + normalizedPayment);
             }
             existing.setPaymentStatus(normalizedPayment);
@@ -242,7 +267,11 @@ public class OrderService {
             existing.setShippingAddress(request.shippingAddress().trim());
         }
         if (hasText(request.paymentMethod())) {
-            existing.setPaymentMethod(request.paymentMethod().trim().toUpperCase());
+            String normalizedPaymentMethod = request.paymentMethod().trim().toUpperCase();
+            if (!List.of("CASH", "MOMO", "VNPAY").contains(normalizedPaymentMethod)) {
+                throw new IllegalArgumentException("Phương thức thanh toán không hợp lệ: " + normalizedPaymentMethod);
+            }
+            existing.setPaymentMethod(normalizedPaymentMethod);
         }
         if (request.note() != null) {
             existing.setNote(request.note());
@@ -252,9 +281,11 @@ public class OrderService {
 
     @Transactional
     public void delete(Long id) {
-        if (!orderRepository.existsById(id)) {
-            throw new ResourceNotFoundException("Không tìm thấy đơn hàng có ID: " + id);
+        Order existing = orderRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy đơn hàng có ID: " + id));
+        if (!List.of("PENDING", "CANCELLED").contains(existing.getStatus())) {
+            throw new IllegalStateException("Chỉ được xóa đơn ở trạng thái PENDING hoặc CANCELLED");
         }
-        orderRepository.deleteById(id);
+        orderRepository.delete(existing);
     }
 }

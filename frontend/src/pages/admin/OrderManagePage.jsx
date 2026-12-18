@@ -3,8 +3,8 @@ import { orderService } from "../../services/orderService";
 import { extractApiError } from "../../utils/errorHelper";
 import { formatCurrency, getIceLabel } from "../../utils/formatters";
 
-const ORDER_STATUSES = ["PENDING", "PREPARING", "COMPLETED", "CANCELLED"];
-const PAYMENT_STATUSES = ["UNPAID", "PAID"];
+const ORDER_STATUSES = ["PENDING", "PREPARING", "SHIPPING", "COMPLETED", "CANCELLED"];
+const PAYMENT_STATUSES = ["UNPAID", "PAID", "REFUNDED"];
 
 export default function OrderManagePage() {
   const [orders, setOrders] = useState([]);
