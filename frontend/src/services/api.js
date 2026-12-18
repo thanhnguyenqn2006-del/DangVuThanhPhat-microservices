@@ -18,3 +18,30 @@ export const inventoryApi = axios.create({
   timeout: 10000,
 });
 
+// Kết nối Auth Service (Port 8084)
+export const authApi = axios.create({
+  baseURL: import.meta.env.VITE_AUTH_API_URL || "http://localhost:8084/api",
+  timeout: 10000,
+});
+
+const attachToken = (config) => {
+  try {
+    const stored = JSON.parse(localStorage.getItem("milk_tea_auth"));
+    if (stored?.token) {
+      config.headers.Authorization = `Bearer ${stored.token}`;
+    }
+  } catch {
+    // Không gửi Authorization nếu dữ liệu localStorage không hợp lệ.
+  }
+  return config;
+};
+
+[
+  authApi,
+  productApi,
+  orderApi,
+  inventoryApi
+].forEach((client) => {
+  client.interceptors.request.use(attachToken);
+});
+

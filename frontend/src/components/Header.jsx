@@ -1,8 +1,10 @@
 import { Link, NavLink } from "react-router-dom";
 import { useCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext";
 
 export default function Header() {
   const { totalItemsCount } = useCart();
+  const { isAuthenticated, user, logout } = useAuth();
 
   return (
     <header className="site-header">
@@ -43,6 +45,26 @@ export default function Header() {
             <span className="cart-badge-count">{totalItemsCount}</span>
           </Link>
         </nav>
+
+        <div className="user-controls">
+          {isAuthenticated ? (
+            <>
+              <span className="auth-user">👤 {user?.fullName || user?.username}</span>
+              <button className="auth-logout" type="button" onClick={logout}>
+                Đăng xuất
+              </button>
+            </>
+          ) : (
+            <>
+              <Link className="nav-link" to="/login">
+                Đăng nhập
+              </Link>
+              <Link className="nav-link" to="/register">
+                Đăng ký
+              </Link>
+            </>
+          )}
+        </div>
       </div>
     </header>
   );

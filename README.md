@@ -73,3 +73,8 @@ Tài liệu REST, RabbitMQ, thông báo scheduled và xử lý lỗi liên servi
 
 Tài liệu phối hợp RestClient, RabbitMQ và scheduled notifications:
 [Lab 05 – Câu C](docs/lab05-cau-c.md)
+
+## Lab 05 – Câu D
+
+Giao diện React, Mock/Real JWT Authentication, role guard và Axios interceptor:
+[Lab 05 – Câu D](docs/lab05-cau-d.md)
