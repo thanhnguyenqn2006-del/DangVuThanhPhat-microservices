@@ -88,3 +88,8 @@ Quy trình nghiệp vụ đặt hàng, trạng thái đơn, thanh toán và kho:
 
 Checklist kiểm thử technical và business:
 [Lab 05 – Câu F](docs/lab05-cau-f.md)
+
+## Yêu cầu tối thiểu Giai đoạn 1
+
+Checklist đối chiếu nhanh CRUD, API liên service, RabbitMQ, giao diện và tiến độ:
+[Checklist Giai đoạn 1](docs/giai-doan-1-checklist.md)
