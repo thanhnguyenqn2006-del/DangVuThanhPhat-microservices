@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "Milk Tea Microservices - Lab 05",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "authUrl", "value": "http://localhost:8084/api" },
+    { "key": "productUrl", "value": "http://localhost:8081/api" },
+    { "key": "orderUrl", "value": "http://localhost:8082/api" },
+    { "key": "inventoryUrl", "value": "http://localhost:8083/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Login Admin",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{authUrl}}/auth/login",
+        "body": { "mode": "raw", "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}" }
+      }
+    },
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{authUrl}}/auth/register",
+        "body": { "mode": "raw", "raw": "{\n  \"username\": \"testuser\",\n  \"password\": \"test123\",\n  \"fullName\": \"Người dùng thử nghiệm\"\n}" }
+      }
+    },
+    {
+      "name": "Auth - Me",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{authUrl}}/auth/me"
+      }
+    },
+    {
+      "name": "Product - Get All",
+      "request": { "method": "GET", "url": "{{productUrl}}/products" }
+    },
+    {
+      "name": "Product - Get By ID",
+      "request": { "method": "GET", "url": "{{productUrl}}/products/1" }
+    },
+    {
+      "name": "Order - Get All",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{orderUrl}}/orders"
+      }
+    },
+    {
+      "name": "Order - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{orderUrl}}/orders",
+        "body": { "mode": "raw", "raw": "{\n  \"customerName\": \"Khách kiểm thử\",\n  \"customerPhone\": \"0900000000\",\n  \"shippingAddress\": \"Nhận tại quán\",\n  \"paymentMethod\": \"CASH\",\n  \"note\": \"Kiểm thử Lab 05\",\n  \"items\": [{\n    \"productId\": 1,\n    \"quantity\": 2,\n    \"size\": \"M\",\n    \"sugarLevel\": \"100%\",\n    \"iceLevel\": \"NORMAL\",\n    \"toppingIds\": []\n  }]\n}" }
+      }
+    },
+    {
+      "name": "Inventory - Get Ingredients",
+      "request": { "method": "GET", "url": "{{inventoryUrl}}/ingredients" }
+    },
+    {
+      "name": "Inventory - Low Stock",
+      "request": { "method": "GET", "url": "{{inventoryUrl}}/ingredients/low-stock" }
+    },
+    {
+      "name": "Inventory - Create IMPORT",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{inventoryUrl}}/stock-transactions",
+        "body": { "mode": "raw", "raw": "{\n  \"ingredientId\": 1,\n  \"transactionType\": \"IMPORT\",\n  \"quantity\": 10,\n  \"unitPrice\": 5000,\n  \"note\": \"Kiểm thử nhập kho\"\n}" }
+      }
+    }
+  ]
+}

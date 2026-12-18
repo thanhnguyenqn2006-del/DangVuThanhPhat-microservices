@@ -89,6 +89,20 @@ Quy trình nghiệp vụ đặt hàng, trạng thái đơn, thanh toán và kho:
 Checklist kiểm thử technical và business:
 [Lab 05 – Câu F](docs/lab05-cau-f.md)
 
+## Lab 05 – Câu G
+
+Mẫu kiểm tra chéo Technical và Business:
+[Lab 05 – Câu G](docs/lab05-cau-g-kiem-tra-cheo.md)
+
+## Lab 05 – Câu H
+
+Hướng dẫn cập nhật mã nguồn, tài liệu và checklist lên GitHub:
+[Lab 05 – Câu H](docs/lab05-cau-h-cap-nhat-mang-nguon.md)
+
+## Postman Collection
+
+[Postman Collection - Lab 05](docs/HoTenHocVien_MSSV_Postman_Collection.json)
+
 ## Yêu cầu tối thiểu Giai đoạn 1
 
 Checklist đối chiếu nhanh CRUD, API liên service, RabbitMQ, giao diện và tiến độ:
