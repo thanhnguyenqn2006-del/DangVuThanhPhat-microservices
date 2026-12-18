@@ -68,3 +68,8 @@ Tài liệu rà soát kiến trúc, database và giao tiếp giữa các microse
 
 Tài liệu REST, RabbitMQ, thông báo scheduled và xử lý lỗi liên service:
 [Lab 05 – Câu B](docs/lab05-cau-b.md)
+
+## Lab 05 – Câu C
+
+Tài liệu phối hợp RestClient, RabbitMQ và scheduled notifications:
+[Lab 05 – Câu C](docs/lab05-cau-c.md)
